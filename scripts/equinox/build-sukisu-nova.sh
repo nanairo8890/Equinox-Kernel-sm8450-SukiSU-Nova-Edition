@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Equinox Kernel by LF52406 - SukiSU Nova edition by Nanairo (local, not published).
+# Equinox Kernel by LF52406 - SukiSU Nova edition by Nanairo8890.
 #
 # Builds the kernel Image with SukiSU Nova v3.0.0 (the KernelSU/ directory, built in), the
 # in-tree SUSFS v2.4.0 wired to it, NoMount, BBR by default and Equinox's DroidSpaces KMI-safe profile.
@@ -7,7 +7,7 @@
 #
 #   CLANG_DIR=/path/to/clang/bin scripts/equinox/build-sukisu-nova.sh [out dir]
 #
-# Any recent Clang works; release builds use AOSP clang-r584948. LTO=full selects
+# Release 1.0 was built with AOSP clang-r614150. LTO=full selects
 # full LTO like official Equinox (needs well over 10 GB of RAM); ThinLTO is the default.
 #
 # The kernel trusts the official SukiSU Nova manager (com.sukisu.nova), whose certificate is the
@@ -60,5 +60,3 @@ release=$("${MAKE[@]}" -s kernelrelease)
 
 "${MAKE[@]}" -j"$(nproc)" Image
 echo "[+] $OUT/arch/arm64/boot/Image ($release)"
-echo "    Package it with scripts/equinox/package-anykernel.sh; with KMI_BASELINE set to a clean"
-echo "    Equinox vmlinux.symvers it also requires 0 changed CRCs and 0 removed exports."

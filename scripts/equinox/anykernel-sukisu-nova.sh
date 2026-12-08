@@ -1,11 +1,11 @@
 ### AnyKernel3 Ramdisk Mod Script
 ## Equinox Kernel by LF52406 for POCO F5 Pro / Redmi K60 (mondrian),
-## modified by Nanairo with the author's permission: FinaSU (by LyraVoid)
+## modified by Nanairo with the author's permission: SukiSU Nova
 ## instead of KernelSU-Next, BBR by default, NoMount by maxsteeel built in.
 ## See CREDITOS.md.
 
 properties() { '
-kernel.string=Equinox Kernel 5.10.269 by LF52406 - FinaSU mod @EDITION_VERSION@ by Nanairo
+kernel.string=Equinox Kernel 5.10.269 by LF52406 - SukiSU Nova mod by Nanairo
 do.devicecheck=1
 do.modules=0
 do.systemless=0
@@ -158,14 +158,14 @@ ui_print ' ___ ___  _   _ ___ _  _  _____  __'
 ui_print '| __/ _ \| | | |_ _| \| |/ _ \ \/ /'
 ui_print '| _| (_) | |_| || || .` | (_) >  <'
 ui_print '|___\__\_\\___/|___|_|\_|\___/_/\_\'
-ui_print "     FinaSU and NoMount Edition"
+ui_print "     SukiSU Nova and NoMount Edition"
 ui_print "          by Nanairo8890"
 ui_print " ==================================="
 ui_print " Device   : POCO F5 Pro / Redmi K60"
 ui_print " Codename : mondrian"
-ui_print " Version  : @EDITION_VERSION@"
-ui_print " Kernel   : @KERNEL_RELEASE@"
-ui_print " Root     : FinaSU v1.8.1 (33241)"
+ui_print " Version  : 1.0"
+ui_print " Kernel   : 5.10.269-Nanairo-SukiSU-Nova"
+ui_print " Root     : SukiSU Nova v3.0.0 (35000)"
 ui_print " SUSFS    : 2.4.0"
 ui_print " Spaces   : DroidSpaces support"
 ui_print " TCP      : BBR default"
@@ -174,8 +174,8 @@ ui_print " Slot     : ${active_slot}"
 ui_print " Target   : ${BLOCK}"
 ui_print " -----------------------------------"
 ui_print " Equinox Kernel by LF52406"
-ui_print " FinaSU mod by Nanairo8890, with permission"
-ui_print " FinaSU by LyraVoid, NoMount by maxsteeel"
+ui_print " SukiSU Nova mod by Nanairo8890, with permission"
+ui_print " SukiSU Nova by SukiSU-Nova, NoMount by maxsteeel"
 ui_print " ==================================="
 ui_print " "
 
