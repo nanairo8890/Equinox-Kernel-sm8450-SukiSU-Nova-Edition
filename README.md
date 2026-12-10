@@ -25,11 +25,17 @@ Changelog: [English](CHANGELOG.en.txt) · [Español](CHANGELOG.es.txt) · [Portu
 ## Install
 
 1. Back up your boot partition
-2. Optional: flash `Equinox-5.10.269-SukiSU-Nova-1.0-mondrian-checkonly.zip`, which only checks your ROM
-3. Flash `Equinox-5.10.269-SukiSU-Nova-1.0-mondrian.zip` from recovery or a kernel flasher
+2. Optional: flash `Equinox-5.10.269-SukiSU-Nova-1.1-mondrian-checkonly.zip`, which only checks your ROM
+3. Flash `Equinox-5.10.269-SukiSU-Nova-1.1-mondrian.zip` from recovery or a kernel flasher
 4. Install the SukiSU Nova manager from the release, and the NoMount v2.3.1 metamodule if you use NoMount
 
 The installer only replaces the kernel `Image`, after checking the ROM's `vendor_boot` and `vendor_dlkm` modules
+
+## Status of 1.1
+
+- Not booted on a phone yet; 1.0 booted and checked on a POCO F5 Pro with Lunaris 3.12
+- Adds the upstream fix `c16b1693` (exact symbol lookup stops at the first match) on top of SukiSU Nova v3.0.0
+- Same manager as 1.0
 
 ## Status of 1.0
 

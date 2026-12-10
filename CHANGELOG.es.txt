@@ -8,6 +8,20 @@ Problemas con esta edición: repórtalos a Nanairo8890, no a LF52406 ni a los de
 
 ---
 
+## 1.1 (2026-12-10)
+
+- Kernel: SukiSU Nova v3.0.0 (versión 35000) más el arreglo `c16b1693` de upstream, que hace que la búsqueda exacta de símbolos se detenga en la primera coincidencia
+- El manager es el mismo: sigue usando `SukiSU_Nova_v3.0.0_35000-release.apk`; upstream todavía no tiene una release ni un manager más nuevos
+- Mismo port de SUSFS v2.4.0, NoMount v2.3.1, BBR, DroidSpaces e instalador
+
+**Verificado**
+- Todavía no se arrancó en un teléfono
+- CRC de módulos del vendor OK con LineageOS 24.0 build 20261206 (337 de `vendor_boot` y 390 de `vendor_dlkm`)
+- Misma tabla de símbolos exportados que la edición BakaSU 2.5.7 (0 cambiados, quitados o agregados)
+- Compilado con AOSP clang r614150
+
+---
+
 ## 1.0 (2026-12-08)
 
 Primera versión de la edición SukiSU Nova
