@@ -8,6 +8,14 @@ Problemas com esta edição: relate a Nanairo8890, não a LF52406 nem aos desenv
 
 ---
 
+## 1.2 (2026-12-18)
+
+- NoMount atualizado da v2.3.1 para a v2.4.0 (`950d2ca`, versão do driver 24, contagem 875); atualize também o metamódulo do NoMount para a v2.4.0
+- NoMount v2.4.0: lotes de payload multipágina negociados com o userspace, filtro `--mod` em `rule list`, `module load/unload --all`, varredura de módulos e payloads de regras mais rápidos, nós do sysfs removidos ao carregar e restaurados ao descarregar
+- SUSFS atualizado para a última v2.4.0 da `gki-android12-5.10` (`cfa08c38`): filtro por uid do sus_path, refatoração do selinux_hide e novos helpers de contexto para sid; a ocultação do `/proc/kallsyms` da edição é mantida
+- O instalador volta a mostrar a versão da edição (na 1.1 dizia 1.0)
+- Mesmos SukiSU Nova v3.0.0 (35000) com `c16b1693`, manager, BBR, DroidSpaces e instalador
+
 ## 1.1 (2026-12-10)
 
 - Kernel: SukiSU Nova v3.0.0 (versão 35000) mais a correção `c16b1693` do upstream, que faz a busca exata de símbolos parar na primeira correspondência

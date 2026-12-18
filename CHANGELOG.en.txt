@@ -8,6 +8,14 @@ Problems with this edition: report them to Nanairo8890, not to LF52406 or the Su
 
 ---
 
+## 1.2 (2026-12-18)
+
+- NoMount updated from v2.3.1 to v2.4.0 (`950d2ca`, driver version 24, count 875); update the NoMount metamodule to v2.4.0 too
+- NoMount v2.4.0: multipage payload batches negotiated with the userspace, `--mod` filter in `rule list`, `module load/unload --all`, faster module walk and rule payloads, sysfs nodes removed at load and restored at unload
+- SUSFS updated to the latest v2.4.0 of `gki-android12-5.10` (`cfa08c38`): sus_path uid filter, selinux_hide refactor and new context-to-sid helpers; the edition's `/proc/kallsyms` hiding is kept
+- The installer shows the edition version again (it said 1.0 in 1.1)
+- Same SukiSU Nova v3.0.0 (35000) with `c16b1693`, manager, BBR, DroidSpaces and installer
+
 ## 1.1 (2026-12-10)
 
 - Kernel: SukiSU Nova v3.0.0 (version 35000) plus the upstream fix `c16b1693`, which makes the exact symbol lookup stop at the first match

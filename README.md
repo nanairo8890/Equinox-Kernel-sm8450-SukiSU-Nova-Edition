@@ -15,7 +15,7 @@
 > [!NOTE]
 > This is the SukiSU Nova edition of Equinox, made by Nanairo8890 with LF52406's permission
 > It is Equinox 5.10.269 with SukiSU Nova v3.0.0 (35000) built in instead of KernelSU-Next, SUSFS v2.4.0
-> ported by hand to SukiSU Nova, NoMount v2.3.1 built in, BBR by default and DroidSpaces support
+> ported by hand to SukiSU Nova, NoMount v2.4.0 built in, BBR by default and DroidSpaces support
 >
 > The official Equinox builds are at [LF52406/Equinox-Kernel-sm8450](https://github.com/LF52406/Equinox-Kernel-sm8450)
 > Report problems with this edition to Nanairo8890, not to LF52406 or the SukiSU Nova developers
@@ -25,11 +25,17 @@ Changelog: [English](CHANGELOG.en.txt) · [Español](CHANGELOG.es.txt) · [Portu
 ## Install
 
 1. Back up your boot partition
-2. Optional: flash `Equinox-5.10.269-SukiSU-Nova-1.1-mondrian-checkonly.zip`, which only checks your ROM
-3. Flash `Equinox-5.10.269-SukiSU-Nova-1.1-mondrian.zip` from recovery or a kernel flasher
-4. Install the SukiSU Nova manager from the release, and the NoMount v2.3.1 metamodule if you use NoMount
+2. Optional: flash `Equinox-5.10.269-SukiSU-Nova-1.2-mondrian-checkonly.zip`, which only checks your ROM
+3. Flash `Equinox-5.10.269-SukiSU-Nova-1.2-mondrian.zip` from recovery or a kernel flasher
+4. Install the SukiSU Nova manager from the release, and the NoMount v2.4.0 metamodule if you use NoMount
 
 The installer only replaces the kernel `Image`, after checking the ROM's `vendor_boot` and `vendor_dlkm` modules
+
+## Status of 1.2
+
+- Not booted on a phone yet
+- NoMount updated to v2.4.0 (update the NoMount metamodule too) and SUSFS to the latest v2.4.0 of `gki-android12-5.10` (`cfa08c38`)
+- Same SukiSU Nova v3.0.0 with `c16b1693` and the same manager as 1.1
 
 ## Status of 1.1
 
