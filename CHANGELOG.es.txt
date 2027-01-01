@@ -8,6 +8,14 @@ Problemas con esta edición: repórtalos a Nanairo8890, no a LF52406 ni a los de
 
 ---
 
+## 1.3 (2027-01-01)
+
+- Arreglado: el ocultamiento por app de SUSFS, como el de los mapas de memoria, ahora sí se aplica a las apps
+- Arreglado: ocultar SELinux ahora funciona junto con los ganchos de SUSFS, y los tipos de SELinux que agrega el root se ven desconocidos para las apps
+- NoMount pasa de v2.4.0 a v2.4.1 (`76dd549`, versión del driver 24, conteo 900): listado de carpetas rehecho y más rápido, tamaños al día en los archivos virtuales, y arreglos para overlay, tmpfs y las reglas por UID; actualiza también el metamódulo de NoMount a v2.4.1
+- SUSFS al día con los últimos arreglos de `gki-android12-5.10` (`fecbf96`, sigue en v2.4.0): las apps con permiso de root siempre ven las rutas ocultas
+- Mismos SukiSU Nova v3.0.0 (35000) con `c16b1693`, manager, BBR, DroidSpaces e instalador
+
 ## 1.2 (2026-12-18)
 
 - NoMount pasa de v2.3.1 a v2.4.0 (`950d2ca`, versión del driver 24, conteo 875); actualiza también el metamódulo de NoMount a v2.4.0

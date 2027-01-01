@@ -197,7 +197,17 @@ out:
 }
 
 static int my_setprocattr(const char *name, void *value, size_t size);
-struct ksu_lsm_hook selinux_setprocattr_hook = KSU_LSM_HOOK_INIT(setprocattr, "selinux_setprocattr", my_setprocattr, 0);
+#ifdef CONFIG_KSU_SUSFS
+/* SUSFS installs its own wrapper as the active LSM hook, so hook that wrapper and
+ * let the saved original chain into SUSFS instead of looking for the bare function. */
+#define KSU_SELINUX_SETPROCATTR_SYMBOL "handle_selinux_setprocattr"
+#define KSU_SELINUX_INODE_SETXATTR_SYMBOL "handle_selinux_inode_setxattr"
+#else
+#define KSU_SELINUX_SETPROCATTR_SYMBOL "selinux_setprocattr"
+#define KSU_SELINUX_INODE_SETXATTR_SYMBOL "selinux_inode_setxattr"
+#endif
+struct ksu_lsm_hook selinux_setprocattr_hook =
+    KSU_LSM_HOOK_INIT(setprocattr, KSU_SELINUX_SETPROCATTR_SYMBOL, my_setprocattr, 0);
 
 /*
  * get the security ID of a set of credentials
@@ -245,6 +255,47 @@ static int __nocfi my_setprocattr(const char *name, void *value, size_t size)
     }
 
     if (strcmp(name, "current")) {
+        u32 perm = 0;
+        int err;
+
+        if (!strcmp(name, "exec"))
+            perm = PROCESS__SETEXEC;
+        else if (!strcmp(name, "fscreate"))
+            perm = PROCESS__SETFSCREATE;
+        else if (!strcmp(name, "keycreate"))
+            perm = PROCESS__SETKEYCREATE;
+        else if (!strcmp(name, "sockcreate"))
+            perm = PROCESS__SETSOCKCREATE;
+
+        if (!perm)
+            goto call_orig;
+
+        /* Keep the stock permission-first order: a denied caller must still
+         * see EACCES no matter which context it requested. */
+        err = ksu_avc_has_perm_compat(current_sid(), current_sid(), SECCLASS_PROCESS, perm, NULL);
+        if (err)
+            goto call_orig;
+
+        if (size && value) {
+            char *str = value;
+            size_t len = size;
+            u32 tmp_sid;
+            int rc;
+
+            if (len && str[len - 1] == '\n') {
+                str[len - 1] = 0;
+                len--;
+            }
+            if (len && str[0] && str[0] != '\n') {
+                /* Types that exist only after KSU/module policy injection must
+                 * fail like unknown types for app UIDs (sockcreate, fscreate,
+                 * exec, keycreate), not just "current". */
+                rc = security_context_to_sid_with_policy(backup_sepolicy, value, len, &tmp_sid, SECSID_NULL,
+                                                         GFP_KERNEL, NULL, NULL);
+                if (rc)
+                    return rc;
+            }
+        }
         goto call_orig;
     }
 
@@ -422,7 +473,7 @@ call_orig:
 }
 
 static struct ksu_lsm_hook selinux_inode_setxattr_hook =
-    KSU_LSM_HOOK_INIT(inode_setxattr, "selinux_inode_setxattr", my_inode_setxattr, 0);
+    KSU_LSM_HOOK_INIT(inode_setxattr, KSU_SELINUX_INODE_SETXATTR_SYMBOL, my_inode_setxattr, 0);
 
 static int selinux_hide_init_setxattr()
 {
@@ -434,7 +485,8 @@ static int selinux_hide_init_setxattr()
 
     inode_doinit_with_dentry_fn = ksu_resolve_symbol_for_functable_hook("inode_doinit_with_dentry");
     // Set original before publishing callback to other CPUs
-    selinux_inode_setxattr_hook.original = ksu_resolve_symbol_for_functable_hook("selinux_inode_setxattr");
+    selinux_inode_setxattr_hook.original =
+        ksu_resolve_symbol_for_functable_hook(KSU_SELINUX_INODE_SETXATTR_SYMBOL);
     if (!inode_doinit_with_dentry_fn || !selinux_inode_setxattr_hook.original)
         return -ENOENT;
     return 0;

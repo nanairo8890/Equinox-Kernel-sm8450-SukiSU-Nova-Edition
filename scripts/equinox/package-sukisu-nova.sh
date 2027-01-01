@@ -6,8 +6,8 @@
 #
 #   EDITION_VERSION=1.8 CLANG_DIR=/path/to/clang/bin scripts/equinox/package-sukisu-nova.sh [out dir] [zip]
 #
-# Besides the zip it writes the same package as <zip>-checkonly.zip: flashed under that
-# name, the installer only reports whether the ROM's vendor modules accept the kernel.
+# Besides the zip it writes the same package as <zip>-checkonly.zip, with a mark inside:
+# the installer only reports whether the ROM's vendor modules accept the kernel.
 #
 # KMI_BASELINE=/path/to/vmlinux.symvers of a clean Equinox build makes the package
 # also require 0 changed CRCs and 0 removed exports against it (symvers-diff.sh).
@@ -76,7 +76,7 @@ Kernel: $release
 Device: POCO F5 Pro / Redmi K60 (mondrian)
 Edition: $(git -C "$ROOT" rev-parse --short=12 HEAD)
 SukiSU Nova: v3.0.0 (version 35000) with upstream c16b1693, built in
-Build: $(grep -aoE -m1 'Linux version [^%][ -~]*' "$IMAGE" | head -n1 || true)
+Build: $(LC_ALL=C grep -aoE -m1 'Linux version [0-9][ -~]*' "$IMAGE" | head -n1 || true)
 Vendor module check: kmicheck against kmi.symvers ($(grep -c . "$SYMVERS") exports), vermagic "$vermagic"
 Image SHA256: $image_sha
 EOF
@@ -91,6 +91,9 @@ for f in Image anykernel.sh version kmi.symvers kmi.vermagic tools/kmicheck tool
     grep -Fxq "$f" <<<"$zip_list" || { echo "[!] package is missing $f"; exit 1; }
 done
 cp "$ZIP" "$CHECKONLY"
+# adb sideload renames the zip, so the mark goes inside (anykernel.sh looks for it)
+mark=$(mktemp -d); : > "$mark/checkonly"
+(cd "$mark" && zip -q "$CHECKONLY" checkonly); rm -r "$mark"
 for z in "$ZIP" "$CHECKONLY"; do
     (cd "$(dirname "$z")" && sha256sum "$(basename "$z")" > "$z.sha256")
 done

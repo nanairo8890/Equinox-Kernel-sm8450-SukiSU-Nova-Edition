@@ -39,11 +39,12 @@ extern struct work_struct susfs_extra_works;
 #define SUSFS_SETUID_EXTRA_WORK BIT(0)
 #define SUSFS_SETUID_SKIP_UMOUNT BIT(1)
 
-static unsigned int ksu_susfs_setresuid_marks(uid_t new_uid)
+static unsigned int ksu_susfs_setresuid_marks(uid_t old_uid, uid_t new_uid)
 {
     bool next;
 
-    if (current_uid().val != 0)
+    // This runs after the syscall, so current already has the new uid
+    if (old_uid != 0)
         return 0;
 
     if (susfs_is_sid_equal(current_cred(), susfs_zygote_sid))
@@ -100,7 +101,7 @@ int ksu_handle_setresuid(uid_t old_uid, uid_t new_uid)
 
 #ifdef CONFIG_KSU_SUSFS
     {
-        unsigned int marks = ksu_susfs_setresuid_marks(new_uid);
+        unsigned int marks = ksu_susfs_setresuid_marks(old_uid, new_uid);
 
         // Handle kernel umount
         if (!(marks & SUSFS_SETUID_SKIP_UMOUNT))
